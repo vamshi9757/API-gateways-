@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Fee Management Portal</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -435,9 +435,9 @@
               <button class="btn btn-success" onclick="openBulkEnrollModal()">
                 ⚡ Bulk Enroll (Any Size)
               </button>
-              <button class="btn btn-primary" onclick="openAddStudentModal()">
+              <a class="btn btn-primary" href="add-student.html">
                 + Enroll Student
-              </button>
+              </a>
             </div>
           </div>
           <div class="table-responsive">
@@ -532,86 +532,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Modal: Add Student -->
-  <div id="modal-add-student" class="modal-overlay">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h4>Enroll New Student</h4>
-        <button class="modal-close" onclick="closeModal('modal-add-student')">&times;</button>
-      </div>
-      <form onsubmit="handleCreateStudent(event)">
-        <div class="modal-body">
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Roll Number *</label>
-              <input type="text" id="add-roll" class="form-control" placeholder="e.g. 21B81A0510" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Full Name *</label>
-              <input type="text" id="add-name" class="form-control" placeholder="Student name" required>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Email Address</label>
-              <input type="email" id="add-email" class="form-control" placeholder="name@college.edu">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Phone Number</label>
-              <input type="tel" id="add-phone" class="form-control" placeholder="9876543210">
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Course / Program</label>
-              <input type="text" id="add-course" class="form-control" placeholder="e.g. B.Tech CSE" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Year / Semester</label>
-              <input type="text" id="add-year" class="form-control" placeholder="e.g. 2nd Year" required>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Tuition Fee (₹) *</label>
-              <input type="number" id="add-tuition" class="form-control" placeholder="70000" min="0" step="any" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Other Fees (₹)</label>
-              <input type="number" id="add-other" class="form-control" placeholder="10000" min="0" step="any" value="0">
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Initial Paid (₹)</label>
-              <input type="number" id="add-paid" class="form-control" placeholder="0" min="0" step="any" value="0">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Due Date</label>
-              <input type="date" id="add-due-date" class="form-control">
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Student Login Password</label>
-            <div style="display: flex; gap: 0.5rem;">
-              <input type="text" id="add-password" class="form-control" value="student123" placeholder="Set password" required>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="generateRandomStudentPassword()" style="white-space: nowrap;">
-                🎲 Auto-Generate
-              </button>
-            </div>
-            <p style="font-size: 0.75rem; color: #059669; margin-top: 4px; font-weight: 600;">
-              ✓ The student will log in using their <strong>Roll Number</strong> as username and this <strong>Password</strong>.
-            </p>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-student')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Student</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Modal: Bulk Student Enrollment -->
   <div id="modal-bulk-student" class="modal-overlay">
@@ -1062,6 +982,6 @@
     </form>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
