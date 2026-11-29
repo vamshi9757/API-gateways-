@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll Student | EduPay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/add-student.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <span class="brand-text">
+        <span class="brand-name">EduPay <span class="brand-pill">CAMPUS</span></span>
+        <span class="brand-sub">Fee Management System</span>
+      </span>
+    </a>
+    <a class="btn btn-secondary btn-sm" href="index.html">Back to Portal</a>
+  </header>
+
+  <main class="app-wrapper" style="max-width: 860px; width: 100%; margin: 2rem auto; padding: 0 1rem;">
+    <section class="content-box">
+      <div class="content-header">
+        <div>
+          <h3>Enroll New Student</h3>
+          <p>Admin access is required. A student account is created after the form is saved.</p>
+        </div>
+      </div>
+
+      <div style="padding: 1.5rem;">
+        <div id="enrollment-error" class="alert alert-danger" role="alert" style="display: none; margin-bottom: 1rem;"></div>
+        <form id="enrollment-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="enroll-roll">Roll Number *</label>
+              <input id="enroll-roll" class="form-control" type="text" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enroll-name">Full Name *</label>
+              <input id="enroll-name" class="form-control" type="text" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="enroll-email">Email Address</label>
+              <input id="enroll-email" class="form-control" type="email" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enroll-phone">Phone Number</label>
+              <input id="enroll-phone" class="form-control" type="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="enroll-course">Course / Program *</label>
+              <input id="enroll-course" class="form-control" type="text" placeholder="e.g. B.Tech CSE" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enroll-year">Year / Semester *</label>
+              <input id="enroll-year" class="form-control" type="text" placeholder="e.g. 1st Year" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="enroll-tuition">Tuition Fee (₹) *</label>
+              <input id="enroll-tuition" class="form-control" type="number" min="0" step="0.01" value="0" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enroll-other">Other Fees (₹)</label>
+              <input id="enroll-other" class="form-control" type="number" min="0" step="0.01" value="0">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="enroll-paid">Initial Paid (₹)</label>
+              <input id="enroll-paid" class="form-control" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enroll-due-date">Due Date</label>
+              <input id="enroll-due-date" class="form-control" type="date">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="enroll-password">Student Login Password *</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input id="enroll-password" class="form-control" type="text" value="student123" required>
+              <button id="generate-password" class="btn btn-secondary btn-sm" type="button">Generate</button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1.5rem;">
+            <a class="btn btn-secondary" href="index.html">Cancel</a>
+            <button id="submit-enrollment" class="btn btn-primary" type="submit">Create Student</button>
+          </div>
+        </form>
+
+        <section id="enrollment-success" class="alert alert-success" role="status" style="display: none;">
+          <h3>Student Enrolled</h3>
+          <p id="enrollment-success-message"></p>
+          <p><strong>Login ID:</strong> <span id="created-login-id"></span></p>
+          <p><strong>Password:</strong> <span id="created-password"></span></p>
+          <button id="enroll-another" class="btn btn-primary" type="button" style="margin-top: 1rem;">Enroll Another Student</button>
+          <a class="btn btn-secondary" href="index.html" style="margin-top: 1rem;">Return to Student Directory</a>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
